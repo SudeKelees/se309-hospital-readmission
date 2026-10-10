@@ -1,2 +1,40 @@
-# se309-hospital-readmission
-SE309 AI and Data Science Term Project - Hospital Readmission
+# Hospital Readmission (Diabetes 130-US Hospitals)
+
+**Course:** SE309 AI and Data Science for Innovation in Health Science · Fall 2026–27
+**Topic code:** SE309-06   ·   **Working as:** Group (5 members)
+
+## Members
+
+| Name | Student no. | GitHub username |
+|---|---|---|
+| Hayrunnisa Sarıkaya | 220201047 | @<username> |
+| Sude Keleş | 220201047 | @SudeKelees |
+| Yasemin Nisa Tek | 220201050 | @<username> |
+| Hatice Tuba Türker | 220201802 | @<username> |
+| Ebru Işık | 230201806 | @<username> |
+
+## What the project does
+
+This project analyzes approximately 100,000 diabetic hospital encounters from the UCI dataset to predict 30-day hospital readmissions. It implements data cleaning, leak prevention, and classification models to identify key clinical risk factors. Additionally, ICD-9 diagnostic codes are categorized to provide deeper subgroup insights and support hospital strategy planning.
+
+## How to install and run
+
+### Python / Colab
+1. Open `notebooks/project.ipynb` in Google Colab (**File → Open notebook → GitHub**, paste this repository's URL).
+2. **Runtime → Run all.** The notebook downloads or loads the data itself; no other step is needed.
+
+## Example output
+
+*(Will be added during development)*
+
+## Data
+
+| Dataset | Source (link) | Size | Licence / terms of use |
+|---|---|---|---|
+| Diabetes 130-US Hospitals for Years 1999-2008 | [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/296/diabetes+130+us+hospitals+for+years+1999-2008) | ~100,000 records | Public / Open Source |
+
+> Only public or properly released data is used. No real patient records, and no identifiable health data uploaded to online tools.
+
+A short **data note** (who, why, when/where, label, missingness, impossible values, timing, consent) is in the report and in Section 2 of the notebook.
+
+## Folder structure
