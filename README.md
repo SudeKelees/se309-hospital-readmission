@@ -55,7 +55,7 @@ A short **data note** (who, why, when/where, label, missingness, impossible valu
 | Member | Main responsibilities | Main files / parts |
 |---|---|---|
 | @SudeKelees | Project coordination, initial repository setup, and data preprocessing | `README.md`, `notebooks/project.ipynb` (§1–§3) |
-| @<username> | Data cleaning and exploratory data analysis (EDA) | `notebooks/project.ipynb` (§4–§5) |
+| @tubatr | Data cleaning and exploratory data analysis (EDA) | `notebooks/project.ipynb` (§4–§5) |
 | @<username> | Model training, baseline setup, and evaluation metrics | `notebooks/project.ipynb` (§6–§7) |
 | @<username> | 5-member extension: ICD-9 code categorization and subgroup analysis | `notebooks/project.ipynb` (Extension part 1) |
 | @<username> | 5-member extension: Hospital policy memo and final report drafting | `reports/final_report.pdf`, `video.md` |
