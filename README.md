@@ -7,7 +7,7 @@
 
 | Name | Student no. | GitHub username |
 |---|---|---|
-| Hayrunnisa Sarıkaya | 220201039 | @<username> |
+| Hayrunnisa Sarıkaya | 220201039 | @hayrunnisa-s |
 | Sude Keleş | 220201047 | @SudeKelees |
 | Yasemin Nisa Tek | 220201050 | @<username> |
 | Hatice Tuba Türker | 220201802 | @tubatr |
