@@ -11,7 +11,7 @@
 | Sude Keleş | 220201047 | @SudeKelees |
 | Yasemin Nisa Tek | 220201050 | @<username> |
 | Hatice Tuba Türker | 220201802 | @tubatr |
-| Ebru Işık | 230201806 | @<username> |
+| Ebru Işık | 230201806 | @ebruisik474-tech |
 
 ## What the project does
 
