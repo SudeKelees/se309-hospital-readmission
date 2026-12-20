@@ -54,7 +54,7 @@ A short **data note** (who, why, when/where, label, missingness, impossible valu
 
 | Member | Main responsibilities | Main files / parts |
 |---|---|---|
-| @SudeKelees | Project coordination, initial repository setup, and data preprocessing | `README.md`, `notebooks/project.ipynb` (§1–§3) |
+| @SudeKelees | ICD-9 clinical grouping, subgroup readmission analysis, and PPV/NNE prevalence analysis | `src/icd9_mapping.py`, `notebooks/03_icd9_and_subgroup_analysis.ipynb`, `tests/test_icd9_mapping.py` |
 | @tubatr | Data cleaning and exploratory data analysis (EDA) | `notebooks/project.ipynb` (§4–§5) |
 | @<username> | Model training, baseline setup, and evaluation metrics | `notebooks/project.ipynb` (§6–§7) |
 | @<username> | 5-member extension: ICD-9 code categorization and subgroup analysis | `notebooks/project.ipynb` (Extension part 1) |
