@@ -91,10 +91,15 @@ def compute_subgroup_readmission_rates(
 ) -> pd.DataFrame:
     """Compute `<30` readmission counts and rates per demographic or clinical group."""
     work = df.copy()
-    if target_col in work.columns and work[target_col].dtype == object:
-        y = (work[target_col] == "<30").astype(int)
+    target = work[target_col]
+    is_readmission_labels = (
+        pd.api.types.is_string_dtype(target.dtype)
+        or target.isin(["<30", ">30", "NO"]).any()
+    )
+    if is_readmission_labels:
+        y = (target == "<30").astype(int)
     else:
-        y = work[target_col].astype(int)
+        y = target.astype(int)
 
     work["_target_30d"] = y
     summary = (
