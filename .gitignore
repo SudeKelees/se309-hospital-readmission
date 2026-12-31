@@ -1,0 +1,18 @@
+﻿
+# Raw dataset
+data/*.csv
+data/*.zip
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Local editor settings
+.vscode/

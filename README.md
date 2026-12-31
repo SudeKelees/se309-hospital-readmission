@@ -21,7 +21,39 @@ This project analyzes approximately 100,000 diabetic hospital encounters from th
 
 ### Python / Colab
 
+Start with [01 - Data preparation](notebooks/01_eda_and_preprocessing.ipynb). Upload the notebook to Colab and select **Runtime > Run all**. It downloads the two UCI files if needed. For offline use, place `diabetic_data.csv` and `IDS_mapping.csv` in `data/` first.
+
+To run the four preprocessing tests locally with Python and pandas, use this command from the repository root.
+
+```bash
+python -m unittest discover -s tests -p test_preprocessing.py -v
+```
+
+### Modeling and subgroup analysis
+
 Open `notebooks/02_modeling_and_calibration.ipynb` or `notebooks/03_icd9_and_subgroup_analysis.ipynb` in Google Colab and select **Runtime → Run all**. The notebooks use `data/diabetic_data.csv` when available; notebook 03 includes a synthetic fallback for the ICD-9 and subgroup demonstration.
+
+## Cohort and outcome
+
+How well can information available at discharge predict a recorded readmission in fewer than 30 days? We coded `<30` as 1 and both `>30` and `NO` as 0.
+
+| Measure before splitting | Count |
+|---|---:|
+| Original encounters | 101,766 |
+| Death or hospice discharges excluded | 2,423 |
+| Eligible encounters | 99,343 |
+| Unique patients in the eligible cohort | 69,990 |
+| Eligible encounters followed by early readmission | 11,314 (11.39%) |
+
+The rate is per encounter. A patient can have several encounters, so we keep each patient's visits in the same fold. We exclude both identifiers and the original outcome from the predictors.
+
+### Data quality and limitations
+
+We verified codes 11, 13, 14, 19, 20 and 21 against the discharge section of `IDS_mapping.csv`. The code rejects duplicate encounter IDs and unknown outcomes. It reads diagnosis and payer codes as text.
+
+Weight was missing in 96,218 encounters (96.85%). Requiring complete rows would leave at most 3,125 encounters. We kept incomplete records and distinguished unmeasured A1C (82,509) and glucose (94,191) tests from normal results using `Not_Measured`.
+
+The data cover 1999-2008. Changes in hospital practices limit how well the results may transfer to current care. The project is for academic evaluation only. See [DEC-004](docs/decisions.md) and notebook 01 for the quality checks.
 
 ## Example output
 
@@ -46,7 +78,7 @@ The notebooks report model evaluation and calibration results, ICD-9 coverage, s
 
 | Dataset | Source | Size | Licence / terms of use |
 |---|---|---:|---|
-| Diabetes 130-US Hospitals for Years 1999–2008 | [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/296/diabetes+130+us+hospitals+for+years+1999-2008) | ~100,000 records | Public / Open Source |
+| Diabetes 130-US Hospitals for Years 1999-2008 | [Clore, Cios, DeShazo & Strack (2014), UCI](https://doi.org/10.24432/C5230J) | 101,766 encounters | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 Only public or properly released data is used. No identifiable health data is uploaded to online tools. A data note covering the dataset, label, missingness, impossible values, timing, and consent is documented in `notebooks/02_modeling_and_calibration.ipynb`.
 
@@ -65,12 +97,15 @@ Only public or properly released data is used. No identifiable health data is up
 |-- docs/
 |   `-- decisions.md                         # SE309-06 technical decisions
 |-- notebooks/
+|   |-- 01_eda_and_preprocessing.ipynb
 |   |-- 02_modeling_and_calibration.ipynb
 |   `-- 03_icd9_and_subgroup_analysis.ipynb
 |-- src/
+|   |-- preprocessing.py                    # Cohort and target preparation
 |   |-- evaluation.py                        # Shared evaluation and validation support
 |   `-- icd9_mapping.py                      # ICD-9 grouping and subgroup helpers
 |-- tests/
+|   |-- test_preprocessing.py
 |   |-- test_evaluation.py
 |   `-- test_icd9_mapping.py
 `-- weka/                                     # Weka models and result buffers, if used
@@ -79,7 +114,7 @@ Only public or properly released data is used. No identifiable health data is up
 
 | Member | Main responsibilities | Main files / parts |
 |---|---|---|
-| @tubatr (Member 1 - Data & README) | Clean `diabetic_data.csv` and `IDS_mapping.csv`; handle missingness with `Not_Measured`; assess Han & Kamber 6 data quality dimensions; filter discharge codes; final README integration. | Data cleaning, preprocessing, Data Note & README |
+| @tubatr (Member 1 - Data & README) | Verified discharge exclusions, derived the target, preserved unmeasured tests, tested preprocessing, assessed six data quality dimensions and documented results. | `src/preprocessing.py`, `tests/test_preprocessing.py`, notebook 01, DEC-004 and README |
 | @ebruisik474-tech (Member 2 - EDA, Leakage & Video) | EDA, `patient_nbr` leakage checks, `StratifiedGroupKFold(n_splits=5)` grouped split, leak-free Pipeline, ~10-min English video coordination (Google Drive), and AI/external code disclosure. | EDA, leakage audit & presentation video |
 | @hayrunnisa-s (Member 3 - Baseline & Trees) | Shared evaluation/CV module (PR-AUC, NNE, O/E, Net Benefit), ZeroR baseline, Decision Tree pruning & Overfit Gap (`depth=3, 5, None`), Naive Bayes (`ComplementNB`, `GaussianNB`), and Random Forest CV + feature importance. | `src/evaluation.py`, `tests/test_evaluation.py`, `notebooks/02_modeling_and_calibration.ipynb` (§§1–6), `docs/decisions.md` (DEC-003) |
 | TBD (Yasemin Nisa Tek, Member 4 - Advanced Models, Calibration & Final Test) | Logistic Regression (odds ratios & patient feature push), scaled k-NN, Boosting, probability calibration (Brier + O/E), Net Benefit / Decision Curve (CV), and single locked hold-out test evaluation. | `notebooks/02_modeling_and_calibration.ipynb` (§7+) |
@@ -93,6 +128,7 @@ Every member commits their own work from their own GitHub account.
 | scikit-learn | Model training and evaluation | `notebooks/02_modeling_and_calibration.ipynb`, `src/evaluation.py` |
 | pandas / numpy | Data manipulation and cleaning | Both analysis notebooks |
 | matplotlib / seaborn | Pruning, feature importance, ROC/PR, and subgroup plots | Both analysis notebooks |
+| ChatGPT (Member 1) | Assisted with drafting preprocessing code, tests, data quality notes and documentation | Notebook 01, preprocessing module, tests, DEC-004 and README |
 | AI assistant | Code structuring, documentation drafting, and review checks | Repository documentation and helpers |
 
 ## Presentation video
