@@ -51,7 +51,7 @@ def prepare(data_path, mapping_path):
     codes = exclusion_codes(mapping_path)
     # Preserve literal 'None' in lab columns. Keep ICD-9 codes as strings.
     df = pd.read_csv(data_path, keep_default_na=False, na_values=["?", ""],
-                     dtype={f"diag_{i}": "string" for i in (1, 2, 3)})
+                     dtype=dict.fromkeys(["payer_code", "diag_1", "diag_2", "diag_3"], "string"))
     if df[["encounter_id", "patient_nbr", "discharge_disposition_id"]].isna().any().any():
         raise ValueError("Missing encounter, patient or disposition ID")
     if not df.encounter_id.is_unique:
