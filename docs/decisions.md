@@ -39,3 +39,49 @@ This file records binding technical and methodological decisions for the **SE309
     - Evaluate `DummyClassifier(strategy="most_frequent")` (ZeroR) to quantify the Accuracy Paradox (`88.61%` accuracy with `Sensitivity = 0.0000`, `F1 = 0.0000`, `NNE = inf`, `ROC-AUC = 0.5000`, `PR-AUC = 0.1139`).
     - Evaluate `DecisionTreeClassifier` at `max_depth = 3, 5, None` recording `get_n_leaves()` and **Train − CV Overfit Gap** (both `class_weight="balanced"` primary comparison and unweighted reference): unpruned trees expand to `10,678` leaves (`Train ROC-AUC = 1.0000`, `CV ROC-AUC = 0.5288`, Gap `+0.4712`), whereas pruning to `max_depth = 5` (`31.25` leaves) reaches `CV ROC-AUC = 0.6477` and `CV PR-AUC = 0.1926` with only `+0.0109` gap.
   - **Probabilistic & Ensemble Models:** Evaluate `ComplementNB` (`CV ROC-AUC = 0.6240`), `GaussianNB` (`CV ROC-AUC = 0.6342`, `CV PR-AUC = 0.1857`), and regularized `RandomForestClassifier` (`n_estimators=150`, `max_depth=12`, `min_samples_leaf=20`) in both `balanced` (`CV F1 = 0.2710`, `CV Sensitivity = 0.6026`, `CV NNE = 5.72`) and `default` unweighted (`CV ROC-AUC = 0.6663`, `CV PR-AUC = 0.2203`, `CV Brier = 0.0976`, `CV O/E = 1.0017`) configurations, plus 4-fold averaged Random Forest feature importances (`number_inpatient`, `discharge_disposition_id`, `diag_1`, `diag_3`, `number_emergency` as top 5 predictors).
+
+---
+
+## DEC-004 - Data Quality Assessment and Preprocessing Validation
+
+- **Date:** 2026-12-31
+- **Owner:** Member 1 (@tubatr)
+- **Status:** Implemented and tested
+
+### Data Quality Assessment
+
+The dataset was assessed using six data quality dimensions:
+Accuracy, Completeness, Consistency, Timeliness, Believability
+and Interpretability.
+
+- Preserve ICD-9 diagnosis codes and payer codes as strings.
+- Validate encounter uniqueness and retain repeated patient visits.
+- Keep incomplete records to avoid excessive information loss.
+- Distinguish unmeasured laboratory tests from unknown values.
+- Reserve learned transformations for training folds.
+
+### Verified Dataset Results
+
+| Measurement | Result |
+|---|---:|
+| Original encounters | 101,766 |
+| Excluded encounters | 2,423 |
+| Eligible encounters | 99,343 |
+| Unique patients | 69,990 |
+| Positive readmissions | 11,314 |
+| Positive rate | 11.39% |
+| Unmeasured A1C tests | 82,509 |
+| Unmeasured glucose tests | 94,191 |
+
+### Validation
+
+All four preprocessing unit tests passed.
+The preprocessing notebook was executed on the original UCI dataset.
+The eligible encounter count matches the modeling notebook.
+
+### Related Files
+
+- src/preprocessing.py
+- tests/test_preprocessing.py
+- notebooks/01_eda_and_preprocessing.ipynb
+
